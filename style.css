@@ -1,0 +1,61 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:15px/1.35 system-ui,sans-serif;background:#fff;color:#1a1a1a}
+button,label{font:inherit;padding:.4em .8em;border:1px solid #bbb;border-radius:6px;background:#f6f6f6;color:inherit;cursor:pointer}
+#accesso{text-align:center;padding:20vh 16px}
+#app{padding:8px}
+header{display:flex;align-items:center;gap:6px;padding:6px;background:#12324a;color:#fff}
+h1{margin:0;font-size:1.3rem;color:#1f4e79}
+#titolo{min-width:10.5em;text-align:center;color:#fff}
+#stato{margin-left:auto;font-size:.8rem;color:#cbd5e1}
+#menu div{color:#1a1a1a}
+header button{color:#1a1a1a}
+#menu{position:relative}
+summary{list-style:none;cursor:pointer;padding:.4em .6em;font-size:1.2rem}
+#menu div{position:absolute;right:0;z-index:2;display:flex;flex-direction:column;gap:6px;width:14em;padding:8px;background:#fff;border:1px solid #bbb;border-radius:8px;box-shadow:0 4px 14px #0003}
+#menu div *{text-align:left}
+#giorni,#griglia{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+#giorni span{text-align:center;font-weight:600;padding:4px 0;background:#1f4f6e;color:#fff}
+#griglia{border-left:1px solid #1f4f6e}
+.giorno{display:flex;flex-direction:column;align-items:stretch;min-width:0;padding:0;border:0;border-right:1px solid #1f4f6e;border-bottom:2px solid #1f4f6e;border-radius:0;background:#fff;color:#1a1a1a;text-align:left;font-size:.78rem;font-weight:600;opacity:1}
+.giorno b{align-self:flex-end;padding:0 5px;border-radius:9px;color:#12324a;font-size:1.15em}
+.banda{--riga:#0000001a;display:flex;flex-direction:column;flex:1 0 auto;min-height:3.9em;border-left:4px solid;background-image:repeating-linear-gradient(transparent 0 calc(1.3em - 1px),var(--riga) calc(1.3em - 1px) 1.3em)}
+.banda>span{line-height:1.3em;padding-left:3px;overflow-wrap:anywhere}
+.banda span span{white-space:pre-wrap;padding:0 2px}
+.m{border-left-color:#f0ad2e;background-color:#f8daa1}
+.p{border-left-color:#ef8354;background-color:#f8c7b2}
+.s{border-left-color:#5c6bc0;background-color:#b6bce3}
+.passato .banda{background-color:#ddd}
+.fuori{background:#eee;cursor:default}
+.fuori b{visibility:hidden}
+.fuori .banda{border-left-color:transparent}
+.oggi b{background:#c0392b;color:#fff}
+dialog{width:min(94vw,440px);max-height:90dvh;border:1px solid #999;border-radius:10px}
+dialog h2{margin:0 0 8px;font-size:1.1rem;text-transform:capitalize}
+fieldset{margin:0 0 8px;border:0;border-left:5px solid;padding:0 0 0 8px;min-width:0}
+legend{float:left;width:100%;font-weight:600;margin-bottom:4px}
+.riga{clear:both;display:flex;gap:4px;margin-bottom:4px}
+.riga input{flex:1;min-width:0;font:inherit;padding:6px}
+.riga select{width:7.5em;font:inherit;border:1px solid #bbb;border-radius:6px}
+fieldset>button{font-size:.8rem;padding:2px 8px}
+.azioni{display:flex;flex-direction:row-reverse;gap:8px}
+.primario{background:#1f4e79;color:#fff;border-color:#1f4e79}
+@media(max-width:600px){
+  #app{padding:4px}
+  header{flex-wrap:wrap;gap:3px}
+  h1{font-size:1.05rem}
+  #titolo{min-width:8.5em}
+  #stato{order:9;width:100%;text-align:right}
+  #menu{margin-left:auto}
+  .giorno{font-size:.55rem}
+  .banda{border-left-width:3px}
+  .banda>span{padding-left:1px}
+  .banda span span{padding:0}
+}
+@media print{
+  @page{size:A4 landscape;margin:8mm}
+  header button,#menu,#stato{display:none}
+  body{font-size:11px}
+  .banda{min-height:2.6em}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}

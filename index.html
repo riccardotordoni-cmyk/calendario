@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1f4e79">
+<title>Calendario</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icona-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="accesso">
+  <h1>Calendario</h1>
+  <p id="avviso"></p>
+  <button id="entra" hidden>Entra con Google</button>
+</section>
+
+<main id="app" hidden>
+  <header>
+    <button id="prima" aria-label="Mese precedente">‹</button>
+    <h1 id="titolo"></h1>
+    <button id="dopo" aria-label="Mese successivo">›</button>
+    <button id="oggi">Oggi</button>
+    <span id="stato"></span>
+    <details id="menu">
+      <summary aria-label="Menu">☰</summary>
+      <div>
+        <label>Importa impegni<input type="file" id="importa" accept=".json,application/json" hidden></label>
+        <button id="esporta">Scarica una copia</button>
+        <button id="stampa">Stampa il mese</button>
+        <button id="esci">Esci</button>
+      </div>
+    </details>
+  </header>
+  <div id="giorni"><span>Lun</span><span>Mar</span><span>Mer</span><span>Gio</span><span>Ven</span><span>Sab</span><span>Dom</span></div>
+  <div id="griglia"></div>
+</main>
+
+<dialog id="editor">
+  <form method="dialog">
+    <h2 id="data"></h2>
+    <div id="fasce"></div>
+    <div class="azioni"><button value="salva" class="primario">Salva</button><button value="annulla">Annulla</button></div>
+  </form>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
