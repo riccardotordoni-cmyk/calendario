@@ -175,6 +175,18 @@ $("esporta").onclick = () => {
   a.click();
 };
 
+// grandezza del testo, ricordata separatamente su ogni dispositivo
+let scala = 1;
+try { scala = Number(localStorage.getItem("scala")) || 1; } catch {}
+function ridimensiona(passo) {
+  scala = Math.min(1.6, Math.max(0.7, Math.round((scala + passo) * 10) / 10));
+  document.documentElement.style.setProperty("--scala", scala);
+  try { localStorage.setItem("scala", scala); } catch {}
+}
+ridimensiona(0);
+$("piccolo").onclick = () => ridimensiona(-0.1);
+$("grande").onclick = () => ridimensiona(0.1);
+
 $("stampa").onclick = () => { $("menu").open = false; print(); };
 
 $("esci").onclick = async () => {

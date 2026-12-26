@@ -17,7 +17,7 @@ summary{list-style:none;cursor:pointer;padding:.4em .6em;font-size:1.2rem}
 #giorni,#griglia{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
 #giorni span{text-align:center;font-weight:600;padding:4px 0;background:#1f4f6e;color:#fff}
 #griglia{border-left:1px solid #1f4f6e}
-.giorno{display:flex;flex-direction:column;align-items:stretch;min-width:0;padding:0;border:0;border-right:1px solid #1f4f6e;border-bottom:2px solid #1f4f6e;border-radius:0;background:#fff;color:#1a1a1a;text-align:left;font-size:.78rem;font-weight:600;opacity:1}
+.giorno{display:flex;flex-direction:column;align-items:stretch;min-width:0;padding:0;border:0;border-right:1px solid #1f4f6e;border-bottom:2px solid #1f4f6e;border-radius:0;background:#fff;color:#1a1a1a;text-align:left;font-size:calc(.78rem * var(--scala,1));font-weight:600;opacity:1}
 .giorno b{align-self:flex-end;padding:0 5px;border-radius:9px;color:#12324a;font-size:1.15em}
 .banda{--riga:#0000001a;display:flex;flex-direction:column;flex:1 0 auto;min-height:3.9em;border-left:4px solid;background-image:repeating-linear-gradient(transparent 0 calc(1.3em - 1px),var(--riga) calc(1.3em - 1px) 1.3em)}
 .banda>span{line-height:1.3em;padding-left:3px;overflow-wrap:anywhere}
@@ -47,7 +47,7 @@ fieldset>button{font-size:.8rem;padding:2px 8px}
   #titolo{min-width:8.5em}
   #stato{order:9;width:100%;text-align:right}
   #menu{margin-left:auto}
-  .giorno{font-size:.55rem}
+  .giorno{font-size:calc(.5rem * var(--scala,1));font-family:"Roboto Condensed",sans-serif-condensed,system-ui,sans-serif;font-stretch:condensed;letter-spacing:-.01em}
   .banda{border-left-width:3px}
   .banda>span{padding-left:1px}
   .banda span span{padding:0}
