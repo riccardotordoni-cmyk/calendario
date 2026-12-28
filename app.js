@@ -71,7 +71,8 @@ function apri(k, d) {
     piu.type = "button";
     piu.textContent = "+ riga";
     piu.onclick = () => { const r = nuovaRiga(); piu.before(r); r.firstChild.focus(); };
-    box.append(l, ...(g[f]?.length ? g[f] : [undefined]).map(r => nuovaRiga(r)), piu);
+    const righe = g[f] || [];
+    box.append(l, ...Array.from({ length: Math.max(3, righe.length) }, (_, i) => nuovaRiga(righe[i])), piu);
     return box;
   }));
   $("editor").returnValue = "";
@@ -123,7 +124,7 @@ function disegna() {
       banda.title = titolo;
       banda.append(...(leggi(giorni[k])[f] || []).map(r => {
         const riga = document.createElement("span"), voce = document.createElement("span");
-        voce.textContent = r.t;
+        voce.textContent = r.t || "\u00a0"; // una riga vuota occupa comunque il suo spazio
         colora(voce, r.c);
         riga.append(voce);
         return riga;
@@ -140,8 +141,10 @@ $("editor").onclose = () => {
   const dati = {};
   for (const box of $("fasce").children)
     dati[box.dataset.f] = [...box.querySelectorAll(".riga")]
-      .map(r => ({ t: r.children[0].value.trim(), c: r.children[1].value }))
-      .filter(r => r.t);
+      .map(r => { const t = r.children[0].value.trim(); return { t, c: t ? r.children[1].value : "" }; });
+  // si tolgono solo le righe vuote in fondo: quelle in mezzo mantengono la posizione
+  for (const righe of Object.values(dati))
+    while (righe.length && !righe.at(-1).t) righe.pop();
   // senza await: offline la promessa si chiude solo al ritorno della rete
   (FASCE.some(([f]) => dati[f].length) ? F.setDoc(rif(aperto), dati) : F.deleteDoc(rif(aperto))).catch(errore);
 };
